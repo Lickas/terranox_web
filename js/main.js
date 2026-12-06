@@ -115,3 +115,42 @@
     
 })(jQuery);
 
+
+(function () {
+    var displays = document.querySelectorAll('.agency-display');
+    if (!displays.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var messages = [
+        { text: 'Feito por Oxira.Agency', highlight: 'Oxira.Agency', className: 'agency-name' },
+        { text: 'Websites desde 25€/mês', highlight: '25€/mês', className: 'agency-price' }
+    ];
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    var current = 0;
+
+    function show(message) {
+        displays.forEach(function (display) {
+            display.textContent = '';
+            var start = message.text.indexOf(message.highlight);
+            Array.from(message.text).forEach(function (character, index) {
+                var letter = document.createElement('span');
+                letter.className = 'agency-letter';
+                if (index >= start && index < start + message.highlight.length) letter.classList.add(message.className);
+                letter.textContent = character === ' ' ? ' ' : characters[Math.floor(Math.random() * characters.length)];
+                display.appendChild(letter);
+                if (character === ' ') return;
+                var ticks = 0;
+                var timer = window.setInterval(function () {
+                    letter.classList.remove('flipping');
+                    void letter.offsetWidth;
+                    letter.classList.add('flipping');
+                    letter.textContent = ++ticks > 3 ? character : characters[Math.floor(Math.random() * characters.length)];
+                    if (ticks > 3) window.clearInterval(timer);
+                }, 70 + index * 6);
+            });
+        });
+    }
+    window.setInterval(function () {
+        current = (current + 1) % messages.length;
+        show(messages[current]);
+    }, 5000);
+})();

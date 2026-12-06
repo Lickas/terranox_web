@@ -870,3 +870,15 @@ h6,
 
 
 
+
+/* Animated agency credit */
+.agency-credit { display: inline-block; color: #fff; text-decoration: none; }
+.agency-credit:hover, .agency-credit:focus { color: #fff; }
+.agency-credit:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.agency-display { display: inline-block; min-height: 1.5em; }
+.agency-name { color: #7ee8d0; font-weight: 700; }
+.agency-price { color: #ffd166; font-weight: 700; }
+.agency-letter { display: inline-block; white-space: pre; }
+.agency-letter.flipping { animation: agency-flip .16s ease-in-out; }
+@keyframes agency-flip { 50% { transform: rotateX(90deg); } }
+@media (prefers-reduced-motion: reduce) { .agency-letter.flipping { animation: none; } }
